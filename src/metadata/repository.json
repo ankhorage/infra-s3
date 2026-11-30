@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage AWS S3 Infrastructure",
+  "summary": "Provides an AWS S3 object-storage service adapter for provider-neutral infrastructure composition.",
+  "purpose": "Translate portable S3 object-storage service intent into AWS bucket lifecycle operations.",
+  "domain": "object storage infrastructure",
+  "responsibilities": [
+    "Create and reconcile S3 bucket infrastructure through the AWS S3 control plane.",
+    "Map AWS S3 control-plane results and failures into the common infrastructure service result boundary.",
+    "Allow an injected S3 control plane for deterministic tests or another trusted execution environment."
+  ],
+  "boundaries": [
+    "Does not define provider-neutral infrastructure contracts.",
+    "Does not implement application object upload, removal, listing, or URL resolution.",
+    "Does not manage AWS services other than S3 bucket lifecycle."
+  ],
+  "audience": [
+    "Infrastructure hosts selecting AWS S3 as an object-storage service.",
+    "Operators provisioning S3 resources through portable infrastructure intent."
+  ],
+  "useCases": [
+    "Provision or reconcile an S3 object-storage bucket.",
+    "Inspect provider-neutral service state backed by AWS S3.",
+    "Inject a deterministic S3 control plane for tests."
+  ],
+  "architecture": {
+    "role": "An infrastructure service adapter translating portable object-storage intent to the AWS S3 API.",
+    "invariants": [
+      "AWS-specific behavior remains behind the S3 control-plane adapter.",
+      "Public results conform to the provider-neutral service boundary.",
+      "Tests can replace the external API through explicit injection."
+    ]
+  },
+  "implements": [
+    {
+      "packageName": "@ankhorage/contracts",
+      "subpath": "./infra",
+      "interfaceId": "InfraServiceAdapter"
+    }
+  ],
+  "constraints": {
+    "platforms": ["AWS S3"],
+    "configuration": [
+      "An S3 bucket, AWS region, and control-plane credential reference are required."
+    ],
+    "limitations": [
+      "Application data-plane object operations are outside this infrastructure adapter."
+    ]
+  }
+}
