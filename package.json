@@ -1,0 +1,66 @@
+{
+  "name": "@ankhorage/infra-s3",
+  "version": "0.0.0",
+  "description": "AWS S3 bucket lifecycle adapter for provider-neutral Ankhorage infrastructure.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/infra-s3.git"
+  },
+  "homepage": "https://github.com/ankhorage/infra-s3#readme",
+  "bugs": {
+    "url": "https://github.com/ankhorage/infra-s3/issues"
+  },
+  "keywords": [
+    "ankhorage",
+    "infrastructure",
+    "aws",
+    "s3",
+    "object-storage",
+    "adapter"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.12.11",
+    "@ankhorage/paradox": "^0.6.1",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.build.json",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.node-esm.json",
+    "check-types": "bun run typecheck",
+    "test": "bun test src",
+    "docs": "paradox && ankhorage-prettier --write README.md paradox",
+    "prepack": "bun run build",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "changeset": "ankhorage-changeset",
+    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "version-packages": "ankhorage-changeset version"
+  },
+  "packageManager": "bun@1.4.5"
+}
