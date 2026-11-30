@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createAwsS3ControlPlane as createAwsS3ControlPlane
+  participant participant_createInfraAdapter as createInfraAdapter
+  participant_createInfraAdapter->>participant_createAwsS3ControlPlane: createAwsS3ControlPlane()
+  participant_createAwsS3ControlPlane-->>participant_createInfraAdapter: return

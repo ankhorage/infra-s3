@@ -1,0 +1,1452 @@
+{
+  "packageName": "Ankhorage AWS S3 Infrastructure",
+  "packageId": "@ankhorage/infra-s3",
+  "description": "Provides an AWS S3 object-storage service adapter for provider-neutral infrastructure composition.",
+  "purpose": "Translate portable S3 object-storage service intent into AWS bucket lifecycle operations.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.1.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/infra-s3",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/constants/infra.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "infraAdapterDescriptor"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "createAwsS3ControlPlane"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/application/destroyS3Async.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "destroyS3Async"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/application/getS3StatusAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "getS3StatusAsync"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/application/planS3Async.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "planS3Async"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/application/reconcileS3Async.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "reconcileS3Async"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "resolveS3DesiredStateAsync",
+        "S3DesiredState"
+      ]
+    },
+    {
+      "path": "src/features/object-storage/composition/createInfraAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/infra.ts",
+        "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "src/features/object-storage/application/destroyS3Async.ts",
+        "src/features/object-storage/application/getS3StatusAsync.ts",
+        "src/features/object-storage/application/planS3Async.ts",
+        "src/features/object-storage/application/reconcileS3Async.ts",
+        "src/types/s3.ts"
+      ],
+      "exports": [
+        "createInfraAdapter"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "AwsS3ExecutionContext",
+        "createAwsS3ControlPlane",
+        "createInfraAdapter",
+        "infraAdapterDescriptor",
+        "S3AdapterOptions",
+        "S3BucketControlPlane"
+      ]
+    },
+    {
+      "path": "src/infraAdapter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts",
+        "src/types/s3.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/types/s3.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "AwsS3ExecutionContext",
+        "S3AdapterOptions",
+        "S3BucketControlPlane"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "AwsS3ExecutionContext",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/s3.ts",
+      "sourceLocation": {
+        "filePath": "src/types/s3.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessKeyId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "region",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "secretAccessKey",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sessionToken",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "createAwsS3ControlPlane",
+      "title": null,
+      "description": "Create the AWS SDK control-plane adapter for S3 bucket lifecycle operations.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "S3BucketControlPlane"
+      ],
+      "signatures": [
+        {
+          "label": "() => S3BucketControlPlane",
+          "parameters": [],
+          "returnType": "S3BucketControlPlane",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createInfraAdapter",
+      "title": null,
+      "description": "Create the canonical AWS S3 object-storage adapter entrypoint.\n\nThe default adapter uses the AWS SDK. Callers may inject a trusted control-plane boundary for\ndeterministic tests or another trusted execution environment.",
+      "isReadme": true,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "S3AdapterOptions"
+      ],
+      "signatures": [
+        {
+          "label": "(options?: S3AdapterOptions) => InfraServiceAdapter",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "S3AdapterOptions",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "InfraServiceAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "infraAdapterDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/constants/infra.ts",
+      "sourceLocation": {
+        "filePath": "src/constants/infra.ts",
+        "line": 5,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "S3AdapterOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/s3.ts",
+      "sourceLocation": {
+        "filePath": "src/types/s3.ts",
+        "line": 36,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "S3BucketControlPlane"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "cloud",
+          "kind": "property",
+          "type": "S3BucketControlPlane | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "S3BucketControlPlane",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/s3.ts",
+      "sourceLocation": {
+        "filePath": "src/types/s3.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "AwsS3ExecutionContext"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bucketExistsAsync",
+          "kind": "method",
+          "type": "(execution: AwsS3ExecutionContext, bucket: string, signal?: AbortSignal) => Promise<InfraResult<boolean>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bucketOwnershipMatchesAsync",
+          "kind": "method",
+          "type": "(execution: AwsS3ExecutionContext, bucket: string, identity: InfraOwnedResource[\"identity\"], signal?: AbortSignal) => Promise<InfraResult<boolean>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "createBucketAsync",
+          "kind": "method",
+          "type": "(execution: AwsS3ExecutionContext, bucket: string, identity: InfraOwnedResource[\"identity\"], signal?: AbortSignal) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "deleteBucketAsync",
+          "kind": "method",
+          "type": "(execution: AwsS3ExecutionContext, bucket: string, signal?: AbortSignal) => Promise<InfraResult<null>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "createAwsS3ControlPlane",
+      "description": "Create the AWS SDK control-plane adapter for S3 bucket lifecycle operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "client",
+      "description": "Construct one S3 client using only credentials resolved by Infra.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRequest",
+      "description": "Build the AWS-compatible create request for the selected S3 region.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMissingBucket",
+      "description": "Identify AWS's stable not-found response without serializing provider details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMissingOwnershipMarker",
+      "description": "Recognize AWS's empty-tag-set response as an absent ownership marker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "ownershipTags",
+      "description": "Bind each bucket to the exact Infra ownership identity in provider-side metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "success",
+      "description": "Return a successful provider operation result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 162,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Return a stable redacted diagnostic for an AWS SDK failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "destroyS3Async",
+      "description": "Delete only ledger-owned, explicitly confirmed S3 buckets and retain every other bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "ownershipMismatch",
+      "description": "Reject deletion when the provider marker does not prove exact Infra ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExecutionAsync",
+      "description": "Resolve destruction credentials only after exact destructive confirmation is present.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOwnedByContext",
+      "description": "Bind owned-resource filtering to the exact project, environment and canonical S3 adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "resourceKey",
+      "description": "Serialize the complete ownership identity used for destructive authorization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConfirmed",
+      "description": "Verify exact project and environment confirmation before destructive work.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "unconfirmed",
+      "description": "Reject an unconfirmed destructive request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidSelection",
+      "description": "Reject destroy when S3 is not the selected object-storage provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingCredentials",
+      "description": "Reject a control-plane credential bundle missing AWS S3 access credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingExternalId",
+      "description": "Reject deletion when a ledger resource lacks its external bucket identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Build a typed failure result without exposing resolved provider credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/destroyS3Async.ts",
+        "line": 153,
+        "column": 1
+      }
+    },
+    {
+      "name": "getS3StatusAsync",
+      "description": "Report provider-neutral readiness for the selected S3 bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/getS3StatusAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "planS3Async",
+      "description": "Plan selected S3 bucket creation without modifying provider state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/planS3Async.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileS3Async",
+      "description": "Idempotently create the selected S3 bucket and return public connection metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/reconcileS3Async.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "bucketOutputs",
+      "description": "Describe non-secret S3 connection outputs for the selected bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/reconcileS3Async.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveS3DesiredStateAsync",
+      "description": "Resolve selected S3 config, execution credentials, remote state and Infra ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExecutionAsync",
+      "description": "Resolve the explicit S3 credential reference through the trusted Infra execution port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBucketName",
+      "description": "Validate the portable AWS S3 bucket-name constraints before provider calls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBucketResource",
+      "description": "Create stable persistent ownership for the selected S3 bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "wasPreviouslyOwned",
+      "description": "Check whether the previous ledger proves ownership of the selected S3 resource.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidSelection",
+      "description": "Reject an invocation that does not select the canonical S3 object-storage provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidBucket",
+      "description": "Reject a missing or malformed S3 bucket name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingRegion",
+      "description": "Reject a missing S3 region before making an AWS SDK call.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingCredentials",
+      "description": "Reject credential bundles that cannot authenticate an AWS S3 client.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "unownedCollision",
+      "description": "Reject existing S3 buckets unless the previous ledger proves Infra ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Build a typed failure result without exposing resolved provider credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "line": 149,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInfraAdapter",
+      "description": "Create the canonical AWS S3 object-storage adapter entrypoint.\n\nThe default adapter uses the AWS SDK. Callers may inject a trusted control-plane boundary for\ndeterministic tests or another trusted execution environment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContext",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBucketResource",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 226,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLedger",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDestroyRequest",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/infraAdapter.test.ts",
+        "line": 253,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createAwsS3ControlPlane",
+      "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+      "symbolName": "createAwsS3ControlPlane",
+      "description": "Create the AWS SDK control-plane adapter for S3 bucket lifecycle operations.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createInfraAdapter",
+      "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+      "symbolName": "createInfraAdapter",
+      "description": "Create the canonical AWS S3 object-storage adapter entrypoint.\n\nThe default adapter uses the AWS SDK. Callers may inject a trusted control-plane boundary for\ndeterministic tests or another trusted execution environment.",
+      "isReadme": true
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/infraAdapter.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/infraAdapter.test.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/destroyS3Async.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/getS3StatusAsync.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/application/getS3StatusAsync.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/getS3StatusAsync.ts",
+        "toPath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "sourcePath": "src/features/object-storage/application/getS3StatusAsync.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/planS3Async.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/application/planS3Async.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/planS3Async.ts",
+        "toPath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "sourcePath": "src/features/object-storage/application/planS3Async.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/reconcileS3Async.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/application/reconcileS3Async.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/reconcileS3Async.ts",
+        "toPath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "sourcePath": "src/features/object-storage/application/reconcileS3Async.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/constants/infra.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/features/object-storage/application/destroyS3Async.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/features/object-storage/application/getS3StatusAsync.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/features/object-storage/application/planS3Async.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/composition/createInfraAdapter.ts",
+        "toPath": "src/features/object-storage/application/reconcileS3Async.ts",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+        "toPath": "src/types/s3.ts",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "isInfraAdapterDescriptor",
+        "callExpression": "isInfraAdapterDescriptor",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createInfraAdapter",
+        "callExpression": "createInfraAdapter",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createLedger",
+        "callExpression": "createLedger",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createBucketResource",
+        "callExpression": "createBucketResource",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/infraAdapter.test.ts",
+        "toSymbol": "createDestroyRequest",
+        "callExpression": "createDestroyRequest",
+        "sourcePath": "src/infraAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "isConfirmed",
+        "callExpression": "isConfirmed",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "unconfirmed",
+        "callExpression": "unconfirmed",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "resolveExecutionAsync",
+        "callExpression": "resolveExecutionAsync",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "isOwnedByContext",
+        "callExpression": "isOwnedByContext",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "src/features/object-storage/application/destroyS3Async.ts",
+        "toSymbol": "resourceKey",
+        "callExpression": "resourceKey",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "src/features/object-storage/application/destroyS3Async.ts",
+        "toSymbol": "missingExternalId",
+        "callExpression": "missingExternalId",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "src/features/object-storage/application/destroyS3Async.ts",
+        "toSymbol": "bucketOwnershipMatchesAsync",
+        "callExpression": "cloud.bucketOwnershipMatchesAsync",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "ownershipMismatch",
+        "callExpression": "ownershipMismatch",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "missingExternalId",
+        "callExpression": "missingExternalId",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "destroyS3Async",
+        "toSymbol": "deleteBucketAsync",
+        "callExpression": "cloud.deleteBucketAsync",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "ownershipMismatch",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "invalidSelection",
+        "callExpression": "invalidSelection",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "missingCredentials",
+        "callExpression": "missingCredentials",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "unconfirmed",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "invalidSelection",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "missingCredentials",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/destroyS3Async.ts"
+      },
+      {
+        "fromSymbol": "getS3StatusAsync",
+        "toSymbol": "resolveS3DesiredStateAsync",
+        "callExpression": "resolveS3DesiredStateAsync",
+        "sourcePath": "src/features/object-storage/application/getS3StatusAsync.ts"
+      },
+      {
+        "fromSymbol": "planS3Async",
+        "toSymbol": "resolveS3DesiredStateAsync",
+        "callExpression": "resolveS3DesiredStateAsync",
+        "sourcePath": "src/features/object-storage/application/planS3Async.ts"
+      },
+      {
+        "fromSymbol": "reconcileS3Async",
+        "toSymbol": "resolveS3DesiredStateAsync",
+        "callExpression": "resolveS3DesiredStateAsync",
+        "sourcePath": "src/features/object-storage/application/reconcileS3Async.ts"
+      },
+      {
+        "fromSymbol": "reconcileS3Async",
+        "toSymbol": "createBucketAsync",
+        "callExpression": "cloud.createBucketAsync",
+        "sourcePath": "src/features/object-storage/application/reconcileS3Async.ts"
+      },
+      {
+        "fromSymbol": "reconcileS3Async",
+        "toSymbol": "bucketOutputs",
+        "callExpression": "bucketOutputs",
+        "sourcePath": "src/features/object-storage/application/reconcileS3Async.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "invalidSelection",
+        "callExpression": "invalidSelection",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "resolveExecutionAsync",
+        "callExpression": "resolveExecutionAsync",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "bucketExistsAsync",
+        "callExpression": "cloud.bucketExistsAsync",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "createBucketResource",
+        "callExpression": "createBucketResource",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "wasPreviouslyOwned",
+        "callExpression": "wasPreviouslyOwned",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "unownedCollision",
+        "callExpression": "unownedCollision",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveS3DesiredStateAsync",
+        "toSymbol": "bucketOwnershipMatchesAsync",
+        "callExpression": "cloud.bucketOwnershipMatchesAsync",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "missingCredentials",
+        "callExpression": "missingCredentials",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "isBucketName",
+        "callExpression": "isBucketName",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "invalidBucket",
+        "callExpression": "invalidBucket",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveExecutionAsync",
+        "toSymbol": "missingRegion",
+        "callExpression": "missingRegion",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "invalidSelection",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "invalidBucket",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "missingRegion",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "missingCredentials",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/application/resolveS3DesiredStateAsync.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toSymbol": "createAwsS3ControlPlane",
+        "callExpression": "createAwsS3ControlPlane",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "validateAsync",
+        "toSymbol": "planS3Async",
+        "callExpression": "planS3Async",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "planAsync",
+        "toSymbol": "planS3Async",
+        "callExpression": "planS3Async",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileS3Async",
+        "callExpression": "reconcileS3Async",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "statusAsync",
+        "toSymbol": "getS3StatusAsync",
+        "callExpression": "getS3StatusAsync",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "destroyAsync",
+        "toSymbol": "destroyS3Async",
+        "callExpression": "destroyS3Async",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "bucketExistsAsync",
+        "toSymbol": "client",
+        "callExpression": "client",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketExistsAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketExistsAsync",
+        "toSymbol": "isMissingBucket",
+        "callExpression": "isMissingBucket",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketExistsAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createBucketAsync",
+        "toSymbol": "createRequest",
+        "callExpression": "createRequest",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createBucketAsync",
+        "toSymbol": "client",
+        "callExpression": "client",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createBucketAsync",
+        "toSymbol": "ownershipTags",
+        "callExpression": "ownershipTags",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createBucketAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createBucketAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketOwnershipMatchesAsync",
+        "toSymbol": "client",
+        "callExpression": "client",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketOwnershipMatchesAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketOwnershipMatchesAsync",
+        "toSymbol": "ownershipTags",
+        "callExpression": "ownershipTags",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketOwnershipMatchesAsync",
+        "toSymbol": "isMissingOwnershipMarker",
+        "callExpression": "isMissingOwnershipMarker",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "bucketOwnershipMatchesAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deleteBucketAsync",
+        "toSymbol": "client",
+        "callExpression": "client",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deleteBucketAsync",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "deleteBucketAsync",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createRequest",
+        "toSymbol": "success",
+        "callExpression": "success",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createRequest",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createAwsS3ControlPlane",
+        "toType": "S3BucketControlPlane",
+        "sourcePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toType": "InfraServiceAdapter",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "createInfraAdapter",
+        "toType": "S3AdapterOptions",
+        "sourcePath": "src/features/object-storage/composition/createInfraAdapter.ts"
+      },
+      {
+        "fromSymbol": "S3AdapterOptions",
+        "toType": "S3BucketControlPlane",
+        "sourcePath": "src/types/s3.ts"
+      },
+      {
+        "fromSymbol": "S3BucketControlPlane",
+        "toType": "AbortSignal",
+        "sourcePath": "src/types/s3.ts"
+      },
+      {
+        "fromSymbol": "S3BucketControlPlane",
+        "toType": "AwsS3ExecutionContext",
+        "sourcePath": "src/types/s3.ts"
+      },
+      {
+        "fromSymbol": "S3BucketControlPlane",
+        "toType": "InfraOwnedResource",
+        "sourcePath": "src/types/s3.ts"
+      },
+      {
+        "fromSymbol": "S3BucketControlPlane",
+        "toType": "InfraResult",
+        "sourcePath": "src/types/s3.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

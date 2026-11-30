@@ -1,0 +1,43 @@
+graph TD
+  package__ankhorage_infra_s3["Ankhorage AWS S3 Infrastructure"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package__ankhorage_infra_s3 --> entrypoint_src_index_ts
+  module_src_constants_infra_ts["src/constants/infra.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_constants_infra_ts
+  module_src_features_object_storage_adapters_outbound_createAwsS3ControlPlane_ts["src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_adapters_outbound_createAwsS3ControlPlane_ts
+  module_src_features_object_storage_adapters_outbound_createAwsS3ControlPlane_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_application_destroyS3Async_ts["src/features/object-storage/application/destroyS3Async.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_application_destroyS3Async_ts
+  module_src_features_object_storage_application_destroyS3Async_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_application_getS3StatusAsync_ts["src/features/object-storage/application/getS3StatusAsync.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_application_getS3StatusAsync_ts
+  module_src_features_object_storage_application_getS3StatusAsync_ts --> module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts
+  module_src_features_object_storage_application_getS3StatusAsync_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_application_planS3Async_ts["src/features/object-storage/application/planS3Async.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_application_planS3Async_ts
+  module_src_features_object_storage_application_planS3Async_ts --> module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts
+  module_src_features_object_storage_application_planS3Async_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_application_reconcileS3Async_ts["src/features/object-storage/application/reconcileS3Async.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_application_reconcileS3Async_ts
+  module_src_features_object_storage_application_reconcileS3Async_ts --> module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts
+  module_src_features_object_storage_application_reconcileS3Async_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts["src/features/object-storage/application/resolveS3DesiredStateAsync.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts
+  module_src_features_object_storage_application_resolveS3DesiredStateAsync_ts --> module_src_types_s3_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts["src/features/object-storage/composition/createInfraAdapter.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_features_object_storage_composition_createInfraAdapter_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_constants_infra_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_features_object_storage_adapters_outbound_createAwsS3ControlPlane_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_features_object_storage_application_destroyS3Async_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_features_object_storage_application_getS3StatusAsync_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_features_object_storage_application_planS3Async_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_features_object_storage_application_reconcileS3Async_ts
+  module_src_features_object_storage_composition_createInfraAdapter_ts --> module_src_types_s3_ts
+  module_src_index_ts["src/index.ts"]
+  module_src_infraAdapter_test_ts["src/infraAdapter.test.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_infraAdapter_test_ts
+  module_src_infraAdapter_test_ts --> module_src_index_ts
+  module_src_infraAdapter_test_ts --> module_src_types_s3_ts
+  module_src_types_s3_ts["src/types/s3.ts"]
+  package__ankhorage_infra_s3 -.-> module_src_types_s3_ts

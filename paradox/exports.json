@@ -1,0 +1,229 @@
+[
+  {
+    "name": "AwsS3ExecutionContext",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/s3.ts",
+    "sourceLocation": {
+      "filePath": "src/types/s3.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessKeyId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "region",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "secretAccessKey",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sessionToken",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "createAwsS3ControlPlane",
+    "title": null,
+    "description": "Create the AWS SDK control-plane adapter for S3 bucket lifecycle operations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+    "sourceLocation": {
+      "filePath": "src/features/object-storage/adapters/outbound/createAwsS3ControlPlane.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "S3BucketControlPlane"
+    ],
+    "signatures": [
+      {
+        "label": "() => S3BucketControlPlane",
+        "parameters": [],
+        "returnType": "S3BucketControlPlane",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createInfraAdapter",
+    "title": null,
+    "description": "Create the canonical AWS S3 object-storage adapter entrypoint.\n\nThe default adapter uses the AWS SDK. Callers may inject a trusted control-plane boundary for\ndeterministic tests or another trusted execution environment.",
+    "isReadme": true,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/object-storage/composition/createInfraAdapter.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "S3AdapterOptions"
+    ],
+    "signatures": [
+      {
+        "label": "(options?: S3AdapterOptions) => InfraServiceAdapter",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "S3AdapterOptions",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "InfraServiceAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "infraAdapterDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/constants/infra.ts",
+    "sourceLocation": {
+      "filePath": "src/constants/infra.ts",
+      "line": 5,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "S3AdapterOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/s3.ts",
+    "sourceLocation": {
+      "filePath": "src/types/s3.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "S3BucketControlPlane"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cloud",
+        "kind": "property",
+        "type": "S3BucketControlPlane | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "S3BucketControlPlane",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/s3.ts",
+    "sourceLocation": {
+      "filePath": "src/types/s3.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "AwsS3ExecutionContext"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bucketExistsAsync",
+        "kind": "method",
+        "type": "(execution: AwsS3ExecutionContext, bucket: string, signal?: AbortSignal) => Promise<InfraResult<boolean>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "bucketOwnershipMatchesAsync",
+        "kind": "method",
+        "type": "(execution: AwsS3ExecutionContext, bucket: string, identity: InfraOwnedResource[\"identity\"], signal?: AbortSignal) => Promise<InfraResult<boolean>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createBucketAsync",
+        "kind": "method",
+        "type": "(execution: AwsS3ExecutionContext, bucket: string, identity: InfraOwnedResource[\"identity\"], signal?: AbortSignal) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deleteBucketAsync",
+        "kind": "method",
+        "type": "(execution: AwsS3ExecutionContext, bucket: string, signal?: AbortSignal) => Promise<InfraResult<null>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  }
+]
