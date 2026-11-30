@@ -1,5 +1,5 @@
 ---
-'@ankhorage/infra-s3': patch
+'@ankhorage/infra-s3': minor
 ---
 
-Declare the published infrastructure Contracts and AWS S3 SDK dependencies, and add canonical repository metadata for the S3 bucket lifecycle adapter.
+Implement the AWS S3 bucket lifecycle adapter with explicit Infra ownership, retention, and destruction controls.

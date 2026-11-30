@@ -1,0 +1,184 @@
+import type {
+  InfraExecutionContext,
+  InfraLedger,
+  InfraOwnedResource,
+  InfraResult,
+} from '@ankhorage/contracts/infra';
+import { INFRA_ADAPTER_CATALOG, isInfraAdapterDescriptor } from '@ankhorage/contracts/infra';
+import { expect, it } from 'bun:test';
+
+import { createInfraAdapter, infraAdapterDescriptor } from './index.js';
+import type { AwsS3ExecutionContext, S3BucketControlPlane } from './types/s3.js';
+
+it('exports the exact Contracts catalog descriptor', () => {
+  expect(infraAdapterDescriptor).toEqual(INFRA_ADAPTER_CATALOG.s3);
+  expect(isInfraAdapterDescriptor(infraAdapterDescriptor)).toBe(true);
+});
+
+it('plans and reconciles a missing bucket idempotently with public-only outputs', async () => {
+  const cloud = new FakeS3ControlPlane();
+  const adapter = createInfraAdapter({ cloud });
+  const context = createContext();
+  const plan = await adapter.planAsync(context);
+  expect(plan.ok && plan.value.map(({ operation }) => operation)).toEqual(['create']);
+
+  const first = await adapter.reconcileAsync(context, []);
+  expect(first.ok && first.value.resources.map(({ externalId }) => externalId)).toEqual(['media']);
+  expect(cloud.created).toEqual(['media']);
+  expect(first.ok && first.value.outputs.map(({ name }) => name)).toEqual(['bucket', 'region']);
+  expect(JSON.stringify(first)).not.toContain('test-secret');
+
+  const ownedContext = createContext({
+    previous: first.ok ? createLedger(first.value.resources) : undefined,
+  });
+  const second = await adapter.reconcileAsync(ownedContext, []);
+  expect(second.ok).toBe(true);
+  expect(cloud.created).toEqual(['media']);
+  const settledPlan = await adapter.planAsync(ownedContext);
+  expect(settledPlan.ok && settledPlan.value.map(({ operation }) => operation)).toEqual(['noop']);
+  const status = await adapter.statusAsync(ownedContext);
+  expect(status.ok && status.value.map(({ state }) => state)).toEqual(['ready']);
+});
+
+it('refuses to adopt an existing bucket without ledger ownership', async () => {
+  const adapter = createInfraAdapter({ cloud: new FakeS3ControlPlane(['media']) });
+  const result = await adapter.planAsync(createContext());
+  expect(result.ok).toBe(false);
+  expect(result.diagnostics[0]?.code).toBe('s3-bucket-unowned');
+});
+
+it('retains buckets by default and deletes only an exactly confirmed owned bucket', async () => {
+  const owner = createBucketResource();
+  const cloud = new FakeS3ControlPlane(['media']);
+  const adapter = createInfraAdapter({ cloud });
+  const context = createContext({ previous: createLedger([owner]) });
+  const retained = await adapter.destroyAsync(context, createDestroyRequest());
+  expect(retained.ok && retained.value.resources).toEqual([owner]);
+  expect(cloud.deleted).toEqual([]);
+
+  const wrongOwner = { ...owner.identity, projectId: 'other' };
+  const wrong = await adapter.destroyAsync(context, createDestroyRequest([wrongOwner]));
+  expect(wrong.ok && wrong.value.resources).toEqual([owner]);
+  expect(cloud.deleted).toEqual([]);
+
+  const deleted = await adapter.destroyAsync(context, createDestroyRequest([owner.identity]));
+  expect(deleted.ok && deleted.value.resources).toEqual([]);
+  expect(cloud.deleted).toEqual(['media']);
+});
+
+it('resolves explicit AWS credentials through Infra without exposing them', async () => {
+  const adapter = createInfraAdapter({ cloud: new FakeS3ControlPlane() });
+  const missing = await adapter.validateAsync(createContext({ credentials: {} }));
+  expect(missing.ok).toBe(false);
+  expect(missing.diagnostics[0]?.code).toBe('s3-credentials-invalid');
+  expect(JSON.stringify(missing)).not.toContain('test-secret');
+});
+
+class FakeS3ControlPlane implements S3BucketControlPlane {
+  readonly created: string[] = [];
+  readonly deleted: string[] = [];
+  private readonly buckets: Set<string>;
+
+  constructor(buckets: readonly string[] = []) {
+    this.buckets = new Set(buckets);
+  }
+
+  bucketExistsAsync(
+    _execution: AwsS3ExecutionContext,
+    bucket: string,
+  ): Promise<InfraResult<boolean>> {
+    return Promise.resolve({ ok: true, value: this.buckets.has(bucket), diagnostics: [] });
+  }
+
+  createBucketAsync(_execution: AwsS3ExecutionContext, bucket: string): Promise<InfraResult<null>> {
+    this.created.push(bucket);
+    this.buckets.add(bucket);
+    return Promise.resolve({ ok: true, value: null, diagnostics: [] });
+  }
+
+  deleteBucketAsync(_execution: AwsS3ExecutionContext, bucket: string): Promise<InfraResult<null>> {
+    this.deleted.push(bucket);
+    this.buckets.delete(bucket);
+    return Promise.resolve({ ok: true, value: null, diagnostics: [] });
+  }
+}
+
+function createContext(
+  input: {
+    readonly previous?: InfraLedger;
+    readonly credentials?: Readonly<Record<string, string>>;
+  } = {},
+): InfraExecutionContext {
+  return {
+    projectId: 'sample',
+    environment: 'production',
+    desired: {
+      deployment: {
+        compute: { provider: 'hetzner', location: 'nbg1' },
+        runtime: { provider: 'k3s' },
+      },
+      objectStorage: {
+        provider: 's3',
+        bucket: 'media',
+        region: 'eu-central-1',
+        credentials: { source: 'control-plane', name: 'AWS_S3' },
+      },
+    },
+    ...(input.previous === undefined ? {} : { previous: input.previous }),
+    credentials: {
+      findAsync: () => Promise.resolve({ ok: true, value: null, diagnostics: [] }),
+      resolveAsync: () =>
+        Promise.resolve({
+          ok: true,
+          value: input.credentials ?? {
+            AWS_ACCESS_KEY_ID: 'test-key',
+            AWS_SECRET_ACCESS_KEY: 'test-secret',
+          },
+          diagnostics: [],
+        }),
+      persistAsync: () => Promise.resolve({ ok: true, value: null, diagnostics: [] }),
+    },
+    secrets: {
+      resolveAsync: () => Promise.resolve({ ok: true, value: 'secret', diagnostics: [] }),
+    },
+  };
+}
+
+function createBucketResource(): InfraOwnedResource {
+  return {
+    identity: {
+      projectId: 'sample',
+      environment: 'production',
+      adapter: 's3',
+      resourceId: 'bucket/media',
+    },
+    externalId: 'media',
+    persistent: true,
+    retention: 'retain',
+    dependsOn: [],
+  };
+}
+
+function createLedger(resources: readonly InfraOwnedResource[]): InfraLedger {
+  return {
+    schemaVersion: 1,
+    projectId: 'sample',
+    environment: 'production',
+    targets: [],
+    resources,
+    outputs: [],
+    artifacts: [],
+  };
+}
+
+function createDestroyRequest(confirmedResources: readonly InfraOwnedResource['identity'][] = []) {
+  return {
+    projectId: 'sample',
+    environment: 'production' as const,
+    confirmation: { projectId: 'sample', environment: 'production' as const },
+    persistence:
+      confirmedResources.length === 0
+        ? ({ policy: 'retain' } as const)
+        : ({ policy: 'delete', confirmedResources } as const),
+  };
+}
