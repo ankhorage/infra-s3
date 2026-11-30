@@ -62,5 +62,9 @@
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "version-packages": "ankhorage-changeset version"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.4.5",
+  "dependencies": {
+    "@ankhorage/contracts": "^27.0.0",
+    "@aws-sdk/client-s3": "^3.1181.0"
+  }
 }
