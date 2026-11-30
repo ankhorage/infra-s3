@@ -40,6 +40,15 @@ it('plans and reconciles a missing bucket idempotently with public-only outputs'
   expect(status.ok && status.value.map(({ state }) => state)).toEqual(['ready']);
 });
 
+it('accepts an existing bucket only when matching ledger and provider ownership are present', async () => {
+  const owner = createBucketResource();
+  const adapter = createInfraAdapter({
+    cloud: new FakeS3ControlPlane(['media'], [owner.identity]),
+  });
+  const result = await adapter.planAsync(createContext({ previous: createLedger([owner]) }));
+  expect(result.ok && result.value.map(({ operation }) => operation)).toEqual(['noop']);
+});
+
 it('refuses to adopt an existing bucket without ledger ownership', async () => {
   const adapter = createInfraAdapter({ cloud: new FakeS3ControlPlane(['media']) });
   const result = await adapter.planAsync(createContext());
@@ -47,9 +56,49 @@ it('refuses to adopt an existing bucket without ledger ownership', async () => {
   expect(result.diagnostics[0]?.code).toBe('s3-bucket-unowned');
 });
 
-it('retains buckets by default and deletes only an exactly confirmed owned bucket', async () => {
+it('refuses a previous ledger bucket when its provider ownership marker is missing or mismatched', async () => {
+  const owner = createBucketResource();
+  const contexts = [
+    new FakeS3ControlPlane(['media']),
+    new FakeS3ControlPlane(['media'], [{ ...owner.identity, projectId: 'other' }]),
+  ];
+  for (const cloud of contexts) {
+    const adapter = createInfraAdapter({ cloud });
+    const result = await adapter.planAsync(createContext({ previous: createLedger([owner]) }));
+    expect(result.ok).toBe(false);
+    expect(result.diagnostics[0]?.code).toBe('s3-bucket-unowned');
+  }
+});
+
+it('refuses deletion when an owned ledger bucket has a missing provider ownership marker', async () => {
   const owner = createBucketResource();
   const cloud = new FakeS3ControlPlane(['media']);
+  const adapter = createInfraAdapter({ cloud });
+  const result = await adapter.destroyAsync(
+    createContext({ previous: createLedger([owner]) }),
+    createDestroyRequest([owner.identity]),
+  );
+  expect(result.ok).toBe(false);
+  expect(result.diagnostics[0]?.code).toBe('s3-bucket-ownership-invalid');
+  expect(cloud.deleted).toEqual([]);
+});
+
+it('refuses deletion when an owned ledger bucket has a mismatching provider ownership marker', async () => {
+  const owner = createBucketResource();
+  const cloud = new FakeS3ControlPlane(['media'], [{ ...owner.identity, projectId: 'other' }]);
+  const adapter = createInfraAdapter({ cloud });
+  const result = await adapter.destroyAsync(
+    createContext({ previous: createLedger([owner]) }),
+    createDestroyRequest([owner.identity]),
+  );
+  expect(result.ok).toBe(false);
+  expect(result.diagnostics[0]?.code).toBe('s3-bucket-ownership-invalid');
+  expect(cloud.deleted).toEqual([]);
+});
+
+it('retains buckets by default and deletes only an exactly confirmed owned bucket', async () => {
+  const owner = createBucketResource();
+  const cloud = new FakeS3ControlPlane(['media'], [owner.identity]);
   const adapter = createInfraAdapter({ cloud });
   const context = createContext({ previous: createLedger([owner]) });
   const retained = await adapter.destroyAsync(context, createDestroyRequest());
@@ -78,9 +127,16 @@ class FakeS3ControlPlane implements S3BucketControlPlane {
   readonly created: string[] = [];
   readonly deleted: string[] = [];
   private readonly buckets: Set<string>;
+  private readonly ownership: Map<string, InfraOwnedResource['identity']>;
 
-  constructor(buckets: readonly string[] = []) {
+  constructor(
+    buckets: readonly string[] = [],
+    ownership: readonly InfraOwnedResource['identity'][] = [],
+  ) {
     this.buckets = new Set(buckets);
+    this.ownership = new Map(
+      ownership.map((identity) => [identity.resourceId.slice('bucket/'.length), identity]),
+    );
   }
 
   bucketExistsAsync(
@@ -90,15 +146,38 @@ class FakeS3ControlPlane implements S3BucketControlPlane {
     return Promise.resolve({ ok: true, value: this.buckets.has(bucket), diagnostics: [] });
   }
 
-  createBucketAsync(_execution: AwsS3ExecutionContext, bucket: string): Promise<InfraResult<null>> {
+  createBucketAsync(
+    _execution: AwsS3ExecutionContext,
+    bucket: string,
+    identity: InfraOwnedResource['identity'],
+  ): Promise<InfraResult<null>> {
     this.created.push(bucket);
     this.buckets.add(bucket);
+    this.ownership.set(bucket, identity);
     return Promise.resolve({ ok: true, value: null, diagnostics: [] });
+  }
+
+  bucketOwnershipMatchesAsync(
+    _execution: AwsS3ExecutionContext,
+    bucket: string,
+    identity: InfraOwnedResource['identity'],
+  ): Promise<InfraResult<boolean>> {
+    const actual = this.ownership.get(bucket);
+    return Promise.resolve({
+      ok: true,
+      value:
+        actual?.projectId === identity.projectId &&
+        actual.environment === identity.environment &&
+        actual.adapter === identity.adapter &&
+        actual.resourceId === identity.resourceId,
+      diagnostics: [],
+    });
   }
 
   deleteBucketAsync(_execution: AwsS3ExecutionContext, bucket: string): Promise<InfraResult<null>> {
     this.deleted.push(bucket);
     this.buckets.delete(bucket);
+    this.ownership.delete(bucket);
     return Promise.resolve({ ok: true, value: null, diagnostics: [] });
   }
 }

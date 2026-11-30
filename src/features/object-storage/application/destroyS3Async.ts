@@ -24,6 +24,20 @@ export async function destroyS3Async(
       : [],
   );
   const deleted = owned.filter(({ identity }) => confirmed.has(resourceKey(identity)));
+  const ownership = await Promise.all(
+    deleted.map(async (resource) => {
+      if (resource.externalId === undefined) return missingExternalId(resource);
+      return cloud.bucketOwnershipMatchesAsync(
+        execution.value,
+        resource.externalId,
+        resource.identity,
+        context.signal,
+      );
+    }),
+  );
+  const invalidOwnership = ownership.find((result) => !result.ok || !result.value);
+  if (invalidOwnership !== undefined)
+    return invalidOwnership.ok ? ownershipMismatch() : invalidOwnership;
   for (const resource of deleted) {
     if (resource.externalId === undefined) return missingExternalId(resource);
     const result = await cloud.deleteBucketAsync(
@@ -42,6 +56,14 @@ export async function destroyS3Async(
     },
     diagnostics: [],
   };
+}
+
+/*** Reject deletion when the provider marker does not prove exact Infra ownership. */
+function ownershipMismatch(): InfraResult<never> {
+  return failure(
+    's3-bucket-ownership-invalid',
+    'S3 bucket ownership marker does not match the confirmed Infra resource.',
+  );
 }
 
 /*** Resolve destruction credentials only after exact destructive confirmation is present. */

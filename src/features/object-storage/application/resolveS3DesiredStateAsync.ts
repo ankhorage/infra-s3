@@ -28,6 +28,16 @@ export async function resolveS3DesiredStateAsync(
   const resource = createBucketResource(context, selection.bucket);
   if (exists.value && !wasPreviouslyOwned(context, resource.identity.resourceId))
     return unownedCollision(resource);
+  if (exists.value) {
+    const ownership = await cloud.bucketOwnershipMatchesAsync(
+      execution.value,
+      selection.bucket,
+      resource.identity,
+      context.signal,
+    );
+    if (!ownership.ok) return ownership;
+    if (!ownership.value) return unownedCollision(resource);
+  }
   return {
     ok: true,
     value: { execution: execution.value, bucket: selection.bucket, exists: exists.value, resource },

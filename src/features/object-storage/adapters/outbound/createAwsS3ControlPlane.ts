@@ -1,9 +1,11 @@
-import type { InfraResult } from '@ankhorage/contracts/infra';
+import type { InfraOwnedResource, InfraResult } from '@ankhorage/contracts/infra';
 import {
   BucketLocationConstraint,
   CreateBucketCommand,
   DeleteBucketCommand,
+  GetBucketTaggingCommand,
   HeadBucketCommand,
+  PutBucketTaggingCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
 
@@ -35,6 +37,7 @@ class AwsS3ControlPlane implements S3BucketControlPlane {
   async createBucketAsync(
     execution: AwsS3ExecutionContext,
     bucket: string,
+    identity: InfraOwnedResource['identity'],
     signal?: AbortSignal,
   ): Promise<InfraResult<null>> {
     try {
@@ -43,9 +46,39 @@ class AwsS3ControlPlane implements S3BucketControlPlane {
       await client(execution).send(new CreateBucketCommand(request.value), {
         abortSignal: signal,
       });
+      await client(execution).send(
+        new PutBucketTaggingCommand({
+          Bucket: bucket,
+          Tagging: { TagSet: ownershipTags(identity) },
+        }),
+        { abortSignal: signal },
+      );
       return success(null);
     } catch {
       return failure('s3-bucket-create-failed');
+    }
+  }
+
+  /*** Verify the provider marker exactly matches the Infra resource before ownership is trusted. */
+  async bucketOwnershipMatchesAsync(
+    execution: AwsS3ExecutionContext,
+    bucket: string,
+    identity: InfraOwnedResource['identity'],
+    signal?: AbortSignal,
+  ): Promise<InfraResult<boolean>> {
+    try {
+      const result = await client(execution).send(new GetBucketTaggingCommand({ Bucket: bucket }), {
+        abortSignal: signal,
+      });
+      return success(
+        ownershipTags(identity).every(({ Key, Value }) =>
+          result.TagSet?.some((tag) => tag.Key === Key && tag.Value === Value),
+        ),
+      );
+    } catch (error) {
+      return isMissingOwnershipMarker(error)
+        ? success(false)
+        : failure('s3-bucket-ownership-inspection-failed');
     }
   }
 
@@ -106,6 +139,23 @@ function isMissingBucket(error: unknown): boolean {
     'httpStatusCode' in error.$metadata &&
     error.$metadata.httpStatusCode === 404
   );
+}
+
+/*** Recognize AWS's empty-tag-set response as an absent ownership marker. */
+function isMissingOwnershipMarker(error: unknown): boolean {
+  return (
+    typeof error === 'object' && error !== null && 'name' in error && error.name === 'NoSuchTagSet'
+  );
+}
+
+/*** Bind each bucket to the exact Infra ownership identity in provider-side metadata. */
+function ownershipTags(identity: InfraOwnedResource['identity']) {
+  return [
+    { Key: 'ankhorage:infra:project-id', Value: identity.projectId },
+    { Key: 'ankhorage:infra:environment', Value: identity.environment },
+    { Key: 'ankhorage:infra:adapter', Value: identity.adapter },
+    { Key: 'ankhorage:infra:resource-id', Value: identity.resourceId },
+  ];
 }
 
 /*** Return a successful provider operation result. */

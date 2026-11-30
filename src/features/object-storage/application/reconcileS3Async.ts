@@ -19,6 +19,7 @@ export async function reconcileS3Async(
     const created = await cloud.createBucketAsync(
       desired.value.execution,
       desired.value.bucket,
+      desired.value.resource.identity,
       context.signal,
     );
     if (!created.ok) return created;
