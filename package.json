@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra-s3",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AWS S3 bucket lifecycle adapter for provider-neutral Ankhorage infrastructure.",
   "type": "module",
   "main": "./dist/index.js",

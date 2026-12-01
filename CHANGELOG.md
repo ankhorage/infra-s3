@@ -1,5 +1,11 @@
 # @ankhorage/infra-s3
 
+## 0.1.1
+
+### Patch Changes
+
+- 8f52a99: update packages
+
 ## 0.1.0
 
 ### Minor Changes
