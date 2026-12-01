@@ -6,7 +6,38 @@
 
 Package: `@ankhorage/infra-s3`
 
-AWS S3 bucket lifecycle adapter for provider-neutral Ankhorage infrastructure.
+Title: Ankhorage AWS S3 Infrastructure
+
+Provides an AWS S3 object-storage service adapter for provider-neutral infrastructure composition.
+
+Purpose: Translate portable S3 object-storage service intent into AWS bucket lifecycle operations.
+
+Audience:
+
+- Infrastructure hosts selecting AWS S3 as an object-storage service.
+- Operators provisioning S3 resources through portable infrastructure intent.
+
+## Scope and boundaries
+
+Responsibilities:
+
+- Create and reconcile S3 bucket infrastructure through the AWS S3 control plane.
+- Map AWS S3 control-plane results and failures into the common infrastructure service result boundary.
+- Allow an injected S3 control plane for deterministic tests or another trusted execution environment.
+
+Boundaries:
+
+- Does not define provider-neutral infrastructure contracts.
+- Does not implement application object upload, removal, listing, or URL resolution.
+- Does not manage AWS services other than S3 bucket lifecycle.
+
+Architecture role: An infrastructure service adapter translating portable object-storage intent to the AWS S3 API.
+
+Architectural invariants:
+
+- AWS-specific behavior remains behind the S3 control-plane adapter.
+- Public results conform to the provider-neutral service boundary.
+- Tests can replace the external API through explicit injection.
 
 ## Task authority and scope
 
@@ -216,6 +247,7 @@ Read-only reviews report findings without creating commits.
 Run applicable mandatory validation:
 
 - `bun run build`
+- `bun run check-types`
 - `bun run lint`
 - `bun run knip:check`
 - Relevant unit tests and existing mandatory tests
